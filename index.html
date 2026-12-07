@@ -383,7 +383,7 @@ function calHTML(){
 function viewToday(){
   var n=new Date(),today=iso(n),sel=U.day||today;U.day=sel;
   var hr=n.getHours(),gr=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening',wd=(n.getDay()+6)%7,evs=active('event');
-  var h='<div class="brand">'+BRAND+'<span>Dolled Glow</span></div>'+head(n.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}),gr+',<br>Doll',true);
+  var h='<div class="brand"><img src="dolledglow-icon-apple.png" alt="Dolled Glow"><span>Dolled Glow</span></div>'+head(n.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}),gr+',<br>Doll',true);
   var names=['Mo','Tu','We','Th','Fr','Sa','Su'];
   h+='<div class="week">';
   for(var i=0;i<7;i++){var d=new Date(n.getFullYear(),n.getMonth(),n.getDate()-wd+i),ds=iso(d),has=evs.some(function(e){return e.date===ds});h+='<button class="day'+(ds===today?' today':'')+'" data-a="day" data-v="'+ds+'" aria-pressed="'+(sel===ds)+'" aria-label="'+d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+(has?', has an event':'')+'"><span>'+names[i]+'</span><b>'+d.getDate()+'</b><i class="dot'+(has?'':' off')+'"></i></button>'}
